@@ -1,6 +1,6 @@
 # Social Innovation Network — website
 
-Static rebuild of socialinnovation.org.au (originally a Wix site), plus the new **Consulting** page.
+Live at https://www.socialinnovation.global — a static rebuild of the original Wix site (socialinnovation.org.au), plus the new **Consulting** page.
 No framework and no dependencies: plain HTML, one CSS file, one small JS file.
 
 ## Where things live
