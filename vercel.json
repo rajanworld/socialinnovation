@@ -1,0 +1,19 @@
+{
+  "buildCommand": "node build.mjs",
+  "outputDirectory": "dist",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/services-2", "destination": "/services", "permanent": true },
+    { "source": "/general-7", "destination": "/our-approach", "permanent": true },
+    { "source": "/event", "destination": "/events", "permanent": true },
+    { "source": "/about-3", "destination": "/summit-2019", "permanent": true },
+    { "source": "/copy-of-sin-2019", "destination": "/summit-2018", "permanent": true }
+  ],
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+    }
+  ]
+}
