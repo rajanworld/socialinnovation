@@ -5,6 +5,7 @@
 //   nav: key of the nav item to highlight
 //   header: overlay | solid
 //   description: text for search engines
+//   status: hidden (optional: keeps the file but does not publish the page)
 //   -->
 // The page body is wrapped in src/partials/layout.html and written to dist/.
 import { readFileSync, writeFileSync, readdirSync, mkdirSync, rmSync, cpSync } from 'node:fs';
@@ -16,7 +17,6 @@ const NAV = [
   { key: 'connect', label: 'Connect', href: '/connect' },
   { key: 'services', label: 'Services', href: '/services' },
   { key: 'consulting', label: 'Consulting', href: '/consulting' },
-  { key: 'approach', label: 'Our Approach', href: '/our-approach' },
   { key: 'events', label: 'Events', href: '/events' },
 ];
 
@@ -37,6 +37,7 @@ for (const file of readdirSync('src/pages').filter((f) => f.endsWith('.html'))) 
     const i = line.indexOf(':');
     if (i > 0) meta[line.slice(0, i).trim()] = line.slice(i + 1).trim();
   }
+  if (meta.status === 'hidden') { console.log('hidden', file); continue; }
   const body = m ? raw.slice(m[0].length) : raw;
   const nav = NAV.map((n) =>
     `<li><a href="${n.href}"${n.key === meta.nav ? ' class="is-active" aria-current="page"' : ''}>${n.label}</a></li>`

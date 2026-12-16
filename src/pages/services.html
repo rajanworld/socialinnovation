@@ -17,13 +17,14 @@ description: Consulting services from the Social Innovation Network — impact m
 <section class="section--bg2" style="padding: 60px 0">
   <div class="wrap" style="max-width: 1320px">
     <div class="split split--66 reveal">
-      <div class="split__pane has-media stack" style="min-height: 550px; padding-left: clamp(32px, 11vw, 165px)">
+      <div class="split__pane has-media shade stack" style="--shade: .5; min-height: 550px; padding-left: clamp(32px, 11vw, 165px)">
         <video class="media" data-bg autoplay muted loop playsinline poster="/assets/img/49eaf000.jpg">
           <source src="/assets/video/4a5a49ea.mp4" type="video/mp4">
         </video>
-        <h2 class="h-md">Optimising Impact</h2>
-        <p style="max-width: 560px; line-height: 1.9">At the Social Innovation Network, we offer a vibrant community and a range of services designed to help social enterprises, non-profits, and mission-driven organisations thrive. Our offerings are focused on supporting innovation, building capacity, and fostering collaborations that lead to long-lasting social impact. No matter the size or complexity of your challenge, we'll work closely with you to map out a framework that helps you reach your intended destination.</p>
-        <p><a class="btn btn--orange btn--sm" href="/our-approach">Learn more.</a></p>
+        <h2 class="h-md">Optimising Impact through Mobilising Human Capital</h2>
+        <p style="max-width: 560px; line-height: 1.9">At the Social Innovation Network, we’re starting simple: bringing people together.</p>
+        <p style="max-width: 560px; line-height: 1.9">Through networking events and fresh content, we’re creating spaces where changemakers can connect, share ideas, and learn how to thrive in the impact space.</p>
+        <p style="max-width: 560px; line-height: 1.9">We’re here to spark conversations, share tools, and create the kind of connections that turn good intentions into lasting change.</p>
       </div>
       <div class="split__pane split__pane--media">
         <img src="/assets/img/lr-socialinnovationssummit-p1010853-605b.jpg" alt="Panel discussion at the Social Innovation Summit" loading="lazy">
@@ -36,18 +37,13 @@ description: Consulting services from the Social Innovation Network — impact m
   <div class="wrap--text">
     <div class="center reveal">
       <h2 class="h-md">Consulting Services</h2>
-      <ul class="service-grid" style="text-align: left">
+      <ul class="service-grid service-grid--2" style="text-align: left">
         <li><img src="/assets/img/35f8f37b.png" alt="">Impact<br>Measurement</li>
         <li><img src="/assets/img/35f8f37b.png" alt="">Growth<br>Strategy</li>
         <li><img src="/assets/img/35f8f37b.png" alt="">Organisational<br>Development</li>
-        <li><img src="/assets/img/35f8f37b.png" alt="">Fundraising &amp;<br>Donor Stewardship</li>
-        <li><img src="/assets/img/35f8f37b.png" alt="">Change<br>Management</li>
-        <li><img src="/assets/img/35f8f37b.png" alt="">Campaign<br>Management</li>
         <li><img src="/assets/img/35f8f37b.png" alt="">Monitoring &amp;<br>Evaluation</li>
-        <li><img src="/assets/img/35f8f37b.png" alt="">Social<br>Procurement</li>
-        <li><img src="/assets/img/35f8f37b.png" alt="">Social Return<br>on Investment</li>
       </ul>
-      <a class="btn btn--orange btn--sm" href="#contact">Enquire now.</a>
+      <a class="btn btn--orange btn--sm" href="#contact" data-dialog="enquiry">Enquire now.</a>
     </div>
 
     <div class="offer reveal">
@@ -103,29 +99,8 @@ description: Consulting services from the Social Innovation Network — impact m
     <div class="offer reveal">
       <p>By leveraging our expertise in social innovation and our strong network of partners, SIN provides the tools, strategies, and support you need to amplify your impact and achieve your mission. Whether you're looking for guidance on scaling, navigating governance challenges, or measuring impact, we are here to support your journey.</p>
       <p class="center" style="margin-top: 50px">
-        <a class="btn btn--orange btn--sm" href="/our-approach">Our Approach</a>
-        &nbsp;
         <a class="btn btn--sage btn--sm" href="/consulting">Consulting with Meg</a>
       </p>
-    </div>
-  </div>
-</section>
-
-<section style="padding-bottom: 60px">
-  <div class="wrap--text reveal" style="max-width: 830px">
-    <h2 class="h-lg">Our Team</h2>
-    <p class="small" style="margin-top: 24px; line-height: 1.9">Our team is ever evolving, as are we as human beings, humanitarians and professionals. If you are interested in joining our team, please drop us a line below introducing yourself.</p>
-  </div>
-  <div class="wrap" style="max-width: 1360px">
-    <div class="team reveal">
-      <figure>
-        <img src="/assets/img/meg-wright-ccf1.jpeg" alt="Megan Louise Wright" loading="lazy">
-        <figcaption><strong>Megan Louise Wright</strong><span>Founder &amp; Director</span></figcaption>
-      </figure>
-      <figure>
-        <img src="/assets/img/amy-4f64.jpeg" alt="Amy Louise Grenfell" loading="lazy">
-        <figcaption><strong>Amy Louise Grenfell</strong><span>Co-Founder &amp; Director</span></figcaption>
-      </figure>
     </div>
   </div>
 </section>
@@ -162,3 +137,17 @@ description: Consulting services from the Social Innovation Network — impact m
     </div>
   </div>
 </section>
+
+<!-- Pop-up opened by the "Enquire now." button -->
+<dialog class="dialog" id="enquiry" aria-labelledby="enquiry-title">
+  <button class="dialog__close" type="button" aria-label="Close">&times;</button>
+  <h2 class="h-md" id="enquiry-title">Enquire now</h2>
+  <form class="form" data-form="Services enquiry" data-success="Thanks for your enquiry. We’ll be in touch.">
+    <label>Name * <input type="text" name="name" required autocomplete="name"></label>
+    <label>Email * <input type="email" name="email" required autocomplete="email"></label>
+    <label>Industry <input type="text" name="industry"></label>
+    <label>Enquiry * <textarea name="message" required></textarea></label>
+    <button class="btn btn--orange btn--block" type="submit">Send</button>
+    <p class="form__status center" role="status" aria-live="polite"></p>
+  </form>
+</dialog>

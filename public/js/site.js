@@ -40,6 +40,15 @@ document.querySelectorAll('video[data-bg]').forEach((v) => {
   if (p) p.catch(() => {});
 });
 
+// Pop-up forms: a link with data-dialog="id" opens the <dialog> with that id
+document.querySelectorAll('[data-dialog]').forEach((link) => {
+  const dialog = document.getElementById(link.dataset.dialog);
+  if (!dialog || !dialog.showModal) return;
+  link.addEventListener('click', (ev) => { ev.preventDefault(); dialog.showModal(); });
+  dialog.querySelector('.dialog__close').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', (ev) => { if (ev.target === dialog) dialog.close(); });
+});
+
 // Forms
 document.querySelectorAll('form[data-form]').forEach((form) => {
   const status = form.querySelector('.form__status');

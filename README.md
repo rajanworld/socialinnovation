@@ -23,7 +23,8 @@ No framework and no dependencies: plain HTML, one CSS file, one small JS file.
 | `/connect` | `src/pages/connect.html` |
 | `/services` | `src/pages/services.html` |
 | `/consulting` | `src/pages/consulting.html` |
-| `/our-approach` | `src/pages/our-approach.html` |
+| hidden (was `/our-approach`) | `src/pages/our-approach.html` |
+| hidden (copy of the old Services page) | `src/pages/services-original.html` |
 | `/events` | `src/pages/events.html` |
 | `/summit-2019`, `/summit-2018` | `src/pages/summit-2019.html`, `summit-2018.html` |
 
@@ -36,6 +37,8 @@ Old Wix addresses (`/services-2`, `/general-7`, `/event`, `/about-3`, `/copy-of-
 3. Commit and push to `main` — Vercel rebuilds and publishes automatically.
 
 To add a page: copy an existing file in `src/pages/`, change the settings block at the top, and add it to `NAV` in `build.mjs` if it should appear in the menu.
+
+To hide a page without deleting it, add `status: hidden` to its settings block. Remove that line to publish it again.
 
 The Consulting page has a few spots waiting on details — search `src/pages/consulting.html` for `TODO (Meg)`.
 
