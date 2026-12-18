@@ -31,31 +31,37 @@ const io = new IntersectionObserver((entries) => {
 }, { rootMargin: '0px 0px -8% 0px' });
 document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
 
-// Background videos: respect reduced-motion and data-saver
+// Background videos play by themselves and never show a play button.
+// Some browsers block that (iPhone Low Power Mode, Safari's "Never Auto-Play"). In that case the video
+// is swapped for a moving image with the same name (.webp next to the .mp4), which is never blocked.
+// Visitors who ask their device for reduced motion or data saving get the still image instead.
 const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator.connection && navigator.connection.saveData);
-const bgVideos = [...document.querySelectorAll('video[data-bg]')];
-if (calm) {
-  bgVideos.forEach((v) => { v.removeAttribute('autoplay'); v.pause(); });
-} else {
-  // Start silently. If the browser refuses (e.g. iPhone Low Power Mode), try again when the
-  // video scrolls into view, when the visitor returns to the page, and on their first tap or key.
-  // A video with controls is left alone once it has played, so a visitor can pause or unmute it.
-  const inView = new Set();
-  const start = (v) => {
-    if (!v.paused || (v.controls && v.played.length)) return;
-    v.muted = true;
-    const p = v.play();
-    if (p) p.catch(() => {});
+document.querySelectorAll('video[data-bg]').forEach((v) => {
+  if (v.controls) { if (calm) { v.removeAttribute('autoplay'); v.pause(); } return; }
+  const swap = (moving) => {
+    if (!v.isConnected) return;
+    const img = new Image();
+    img.className = v.className;
+    img.alt = '';
+    img.src = v.poster;
+    v.replaceWith(img);
+    if (!moving) return;
+    const loop = new Image();
+    loop.onload = () => { img.src = loop.src; };
+    loop.src = v.querySelector('source').getAttribute('src').replace('.mp4', '.webp');
   };
-  const seen = new IntersectionObserver((entries) => entries.forEach((e) => {
-    if (e.isIntersecting) { inView.add(e.target); start(e.target); } else inView.delete(e.target);
-  }), { threshold: .2 });
-  bgVideos.forEach((v) => { if (!v.hasAttribute('data-inview')) start(v); seen.observe(v); });
-  const retry = () => inView.forEach(start);
-  window.addEventListener('pageshow', retry);
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) retry(); });
-  ['touchend', 'click', 'keydown'].forEach((t) => document.addEventListener(t, (ev) => inView.forEach((v) => { if (v !== ev.target) start(v); }), { passive: true }));
-}
+  if (calm) return swap(false);
+  v.muted = true;
+  const start = () => {
+    const p = v.play();
+    if (p) p.catch((err) => { if (err.name === 'NotAllowedError') swap(true); });
+  };
+  start();
+  // Coming back to the page: carry on if the browser paused it
+  const resume = () => { if (!document.hidden && v.isConnected && v.paused) start(); };
+  window.addEventListener('pageshow', resume);
+  document.addEventListener('visibilitychange', resume);
+});
 
 // Pop-up forms: a link with data-dialog="id" opens the <dialog> with that id
 document.querySelectorAll('[data-dialog]').forEach((link) => {
