@@ -13,7 +13,7 @@ import { join } from 'node:path';
 
 const NAV = [
   { key: 'home', label: 'Home', href: '/' },
-  { key: 'program', label: 'Steady Ground', href: '/founder-program' },
+  { key: 'program', label: 'Steady Ground', href: '/steady-ground' },
   { key: 'about', label: 'About Us', href: '/purpose' },
   { key: 'connect', label: 'Connect', href: '/connect' },
   { key: 'services', label: 'Services', href: '/services' },
