@@ -316,17 +316,17 @@ video[data-bg]:not([controls])::-webkit-media-controls, video[data-bg]:not([cont
 .fit > div { background: var(--bg); padding: 32px; }
 .fit h3 { font-size: 20px; margin-bottom: 20px; }
 @media (max-width: 800px) { .fit { grid-template-columns: 1fr; } }
-/* Future vision: same teal as Our Virtues, with a dotted path */
-.future { background: #9fd0cb; color: #16302f; }
-.future__tag { justify-self: start; align-self: flex-start; width: fit-content; border: 1.5px dashed #16302f; border-radius: 99px; padding: 6px 18px; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; }
-.path { list-style: none; padding: 0; margin-top: 56px; counter-reset: path; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; position: relative; }
-.path::before { content: ''; position: absolute; left: 30px; right: 0; top: 30px; border-top: 3px dotted rgba(22, 48, 47, .55); }
+/* Future vision: faded sand texture, with a dotted path between steps */
+.future { color: #222428; }
+.future__tag { justify-self: start; align-self: flex-start; width: fit-content; border: 1.5px dashed #222428; border-radius: 99px; padding: 6px 18px; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; }
+.path { list-style: none; padding: 0; margin-top: 56px; counter-reset: path; display: grid; grid-template-columns: repeat(4, 1fr); gap: 36px; }
+.path li:not(:last-child)::after { content: ''; position: absolute; left: 76px; right: -22px; top: 30px; border-top: 3px dotted rgba(34, 36, 40, .5); }
 .path li { counter-increment: path; position: relative; }
-.path li::before { content: counter(path); display: grid; place-items: center; width: 62px; height: 62px; border-radius: 50%; background: var(--bg-2); color: var(--white); font-family: var(--font-head); font-size: 26px; margin-bottom: 26px; box-shadow: 0 0 0 10px #9fd0cb; }
+.path li::before { content: counter(path); display: grid; place-items: center; width: 62px; height: 62px; border-radius: 50%; background: var(--bg-2); color: var(--white); font-family: var(--font-head); font-size: 26px; margin-bottom: 26px; }
 .path h3 { font-size: clamp(20px, 1.9vw, 25px); margin-bottom: 12px; }
-@media (max-width: 800px) {
+@media (max-width: 1000px) {
   .path { grid-template-columns: 1fr; gap: 44px; }
-  .path::before { left: 30px; right: auto; top: 30px; bottom: 60px; border-top: 0; border-left: 3px dotted rgba(22, 48, 47, .55); }
+  .path li:not(:last-child)::after { left: 30px; right: auto; top: 74px; bottom: -32px; border-top: 0; border-left: 3px dotted rgba(34, 36, 40, .5); }
   .path li { padding-left: 88px; min-height: 62px; }
   .path li::before { position: absolute; left: 0; top: 0; }
 }
