@@ -16,6 +16,7 @@ const NAV = [
   { key: 'about', label: 'About Us', href: '/purpose' },
   { key: 'connect', label: 'Connect', href: '/connect' },
   { key: 'services', label: 'Services', href: '/services' },
+  { key: 'program', label: 'Founder Program', href: '/founder-program' },
   { key: 'consulting', label: 'Consulting', href: '/consulting' },
   { key: 'events', label: 'Events', href: '/events' },
 ];
