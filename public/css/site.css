@@ -174,6 +174,7 @@ body[data-header="solid"] main { padding-top: var(--header-h); }
 
 /* ---------- Video player ---------- */
 .player { width: min(1110px, 100%); margin-inline: auto; aspect-ratio: 16 / 9; background: #000; box-shadow: 0 1px 4px rgba(0,0,0,.6); }
+video[data-bg]:not([controls])::-webkit-media-controls, video[data-bg]:not([controls])::-webkit-media-controls-start-playback-button { display: none !important; -webkit-appearance: none; }
 .player video { width: 100%; height: 100%; object-fit: cover; }
 
 /* ---------- About ---------- */
