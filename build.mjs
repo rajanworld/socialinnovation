@@ -12,13 +12,11 @@ import { readFileSync, writeFileSync, readdirSync, mkdirSync, rmSync, cpSync } f
 import { join } from 'node:path';
 
 const NAV = [
-  { key: 'home', label: 'Home', href: '/' },
   { key: 'program', label: 'Steady Ground', href: '/steady-ground' },
-  { key: 'about', label: 'About Us', href: '/purpose' },
-  { key: 'connect', label: 'Connect', href: '/connect' },
-  { key: 'services', label: 'Services', href: '/services' },
+  { key: 'burnout', label: 'Burnout Bounce Back', href: '/burnout-bounce-back' },
   { key: 'consulting', label: 'Consulting', href: '/consulting' },
   { key: 'events', label: 'Events', href: '/events' },
+  { key: 'about', label: 'About', href: '/purpose' },
 ];
 
 const read = (p) => readFileSync(p, 'utf8');
