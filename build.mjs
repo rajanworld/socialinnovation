@@ -14,8 +14,7 @@ import { join } from 'node:path';
 const NAV = [
   { key: 'home', label: 'Home', href: '/' },
   { key: 'about', label: 'About Us', href: '/purpose' },
-  { key: 'connect', label: 'Connect', href: '/connect' },
-  { key: 'services', label: 'Services', href: '/services' },
+  { key: 'programs', label: 'Programs', href: '/programs' },
   { key: 'consulting', label: 'Consulting', href: '/consulting' },
   { key: 'events', label: 'Events', href: '/events' },
 ];
