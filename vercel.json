@@ -5,6 +5,8 @@
   "trailingSlash": false,
   "redirects": [
     { "source": "/services-2", "destination": "/services", "permanent": true },
+    { "source": "/consulting", "destination": "/services", "permanent": true },
+    { "source": "/our-services", "destination": "/services", "permanent": true },
     { "source": "/general-7", "destination": "/our-approach", "permanent": true },
     { "source": "/event", "destination": "/events", "permanent": true },
     { "source": "/about-3", "destination": "/summit-2019", "permanent": true },

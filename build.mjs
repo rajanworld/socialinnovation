@@ -15,7 +15,7 @@ const NAV = [
   { key: 'home', label: 'Home', href: '/' },
   { key: 'about', label: 'About Us', href: '/purpose' },
   { key: 'programs', label: 'Programs', href: '/programs' },
-  { key: 'consulting', label: 'Services', href: '/consulting' },
+  { key: 'services', label: 'Services', href: '/services' },
   { key: 'events', label: 'Events', href: '/events' },
 ];
 
