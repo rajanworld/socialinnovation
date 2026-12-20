@@ -309,16 +309,11 @@ video[data-bg]:not([controls])::-webkit-media-controls, video[data-bg]:not([cont
 .vision__card p { color: rgba(255, 255, 255, .86); }
 /* Track record strip under the home page header */
 .record { background: var(--sand); color: #222428; }
-.record ul { list-style: none; padding: 30px 0; display: grid; grid-template-columns: repeat(5, 1fr); }
-.record li { text-align: center; padding: 4px 18px; border-left: 1px solid rgba(34, 36, 40, .2); }
-.record li:first-child { border-left: 0; }
-.record strong { display: block; font-family: var(--font-head); font-weight: 500; font-size: clamp(30px, 3vw, 42px); line-height: 1.15; }
-.record span { display: block; font-size: 15px; line-height: 1.4; margin-top: 4px; }
-@media (max-width: 800px) {
-  .record ul { grid-template-columns: 1fr 1fr; gap: 22px 0; }
-  .record li:nth-child(odd) { border-left: 0; }
-  .record li:last-child { grid-column: 1 / -1; }
-}
+.record ul { list-style: none; padding: 13px 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 20px; }
+.record li { display: flex; align-items: baseline; gap: 7px; font-size: 14px; line-height: 1.5; white-space: nowrap; }
+.record strong { font-family: var(--font-head); font-weight: 600; font-size: 17px; }
+@media (max-width: 1000px) { .record ul { justify-content: center; gap: 2px 22px; } }
+@media (max-width: 480px) { .record li { font-size: 13px; } .record strong { font-size: 15px; } }
 .ticks { list-style: none; padding: 0; display: grid; gap: 16px; }
 .ticks li { position: relative; padding-left: 30px; line-height: 1.6; }
 .ticks li::before { content: ''; position: absolute; left: 0; top: .5em; width: 10px; height: 10px; border-radius: 50%; background: var(--orange); }
