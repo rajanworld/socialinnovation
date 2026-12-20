@@ -21,8 +21,7 @@ No framework and no dependencies: plain HTML, one CSS file, one small JS file.
 | `/` | `src/pages/index.html` |
 | `/purpose` (About Us) | `src/pages/purpose.html` |
 | `/connect` | `src/pages/connect.html` |
-| `/services` | `src/pages/services.html` |
-| `/consulting` | `src/pages/consulting.html` |
+| `/services` (`/consulting` redirects here) | `src/pages/services.html` |
 | hidden (was `/our-approach`) | `src/pages/our-approach.html` |
 | hidden (copy of the old Services page) | `src/pages/services-original.html` |
 | `/events` | `src/pages/events.html` |
@@ -40,7 +39,7 @@ To add a page: copy an existing file in `src/pages/`, change the settings block 
 
 To hide a page without deleting it, add `status: hidden` to its settings block. Remove that line to publish it again.
 
-The Consulting page has a few spots waiting on details — search `src/pages/consulting.html` for `TODO (Meg)`.
+The Services page has a few spots waiting on details — search `src/pages/services.html` for `TODO (Meg)`.
 
 ## Forms
 
