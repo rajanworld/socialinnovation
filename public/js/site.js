@@ -8,7 +8,7 @@
    While the key is empty, forms show a "not connected yet" notice.
 ------------------------------------------------------------------- */
 const FORM_ENDPOINT = 'https://api.web3forms.com/submit';
-const FORM_ACCESS_KEY = '';
+const FORM_ACCESS_KEY = 'b72dbead-2fd8-418f-bc76-9e39d2235bed';
 
 document.documentElement.classList.add('js');
 
