@@ -1,15 +1,15 @@
 /* Social Innovation Network — site styles
    Colours and fonts match the original site. Edit the variables below to re-theme. */
 :root {
-  --bg: #141416;
-  --bg-2: #1b1c1e;
-  --black: #0a0a0a;
-  --ink: #3f4349;
+  --bg: #faf7f1;
+  --bg-2: #efeadd;
+  --black: #12312f;
+  --ink: #1f2f2e;
   --white: #fff;
-  --muted: #8a8a8a;
-  --line: rgba(255, 255, 255, 0.18);
-  --orange: #be6734;
-  --orange-light: #f3ac59;
+  --muted: #55625f;
+  --line: rgba(18, 49, 47, 0.18);
+  --orange: #1f5f5b;       /* main accent (deep teal): buttons, numbers, name tags */
+  --orange-light: #95561d; /* warm accent: small labels only */
   --sage: #647360;
   --cream: #ffe5c6;
   --sand: #e4dfd2;
@@ -26,7 +26,7 @@ html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
   background: var(--bg);
-  color: var(--white);
+  color: #1c2b2a;
   font-family: var(--font-body);
   font-size: 17px;
   line-height: 1.6;
@@ -400,3 +400,40 @@ video[data-bg]:not([controls])::-webkit-media-controls, video[data-bg]:not([cont
 .theme-sage .ink, .theme-sand .ink { color: #222428; }
 .bio { display: grid; grid-template-columns: 1fr 1.7fr; align-items: center; gap: clamp(36px, 6vw, 90px); }
 @media (max-width: 800px) { .bio { grid-template-columns: 1fr; } .bio .portrait { max-width: 340px; } }
+
+/* ==================================================================
+   LIGHT THEME
+   The page is cream and sand by default. The areas listed here are the
+   dark teal ones: they swap the same variables, so everything inside follows.
+================================================================== */
+.hero, .shade, .site-header, .site-footer, .collective, .section--black, .virtue__body, .event-card, .register, .dialog,
+[style*="background: var(--black)"] {
+  --bg: #12312f; --bg-2: #1b413e; --line: rgba(255, 255, 255, .2); --muted: #c3d3d0;
+  --orange: #9fd0cb; --orange-light: #ecd2a4;
+  color: #fff;
+}
+.shade::after { background: rgba(8, 30, 29, var(--shade, .35)); }
+.virtue__body, .event-card { background: #12312f; }
+.register { background: #12312f; }
+.orbit span { background: #1b413e; box-shadow: inset 0 0 0 1px rgba(255,255,255,.16), 0 3px 8px rgba(0,0,0,.3); }
+.orbit img { mix-blend-mode: screen; }
+.record { background: #9fd0cb; color: #12312f; }
+
+/* Buttons: solid teal on light, pale teal on dark; second choice is an outline */
+:is(.hero, .shade, .site-header, .site-footer, .collective, .section--black, .event-card, .register, .dialog, [style*="background: var(--black)"]) .btn--orange { color: #12312f; }
+.btn--orange:hover { background: #12312f; color: #fff; }
+:is(.hero, .shade, .site-header, .site-footer, .collective, .section--black, .event-card, .register, .dialog, [style*="background: var(--black)"]) .btn--orange:hover { background: #fff; color: #12312f; }
+.btn--sage { background: transparent; color: inherit; box-shadow: inset 0 0 0 1.5px currentColor; }
+.btn--sage:hover { background: #12312f; color: #fff; }
+
+/* Text and cards on light backgrounds */
+.plan p, .vision__card p, .stat-card p { color: inherit; opacity: .88; }
+.plan .leave { color: inherit; opacity: 1; }
+.form input, .form textarea { color: inherit; border-color: var(--muted); }
+.chips li { background: #fff; box-shadow: inset 0 0 0 1px var(--line); }
+.team figcaption, .portrait figcaption { color: #fff; }
+.mark, .path li::before { background: #12312f; }
+.logo-grid img, .service-grid img, .why__row img { filter: invert(1); mix-blend-mode: multiply; }
+.player { box-shadow: 0 10px 40px rgba(18, 49, 47, .18); }
+.stagger { background: var(--bg-2); }
+.form__status.is-error { color: #a3271b; }
