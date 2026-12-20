@@ -31,36 +31,57 @@ const io = new IntersectionObserver((entries) => {
 }, { rootMargin: '0px 0px -8% 0px' });
 document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
 
-// Background videos play by themselves and never show a play button.
-// Some browsers block that (iPhone Low Power Mode, Safari's "Never Auto-Play"). In that case the video
-// is swapped for a moving image with the same name (.webp next to the .mp4), which is never blocked.
-// Visitors who ask their device for reduced motion or data saving get the still image instead.
+// Background videos play by themselves, smoothly, and never show a play button.
+// 1. The still image shows first while the whole clip downloads, so it can't stop and start on slow internet.
+// 2. Clips further down the page wait until the visitor scrolls near them, and pause when out of sight.
+// 3. Browsers that block background video (iPhone or Mac Low Power Mode) get the same clip as a moving
+//    image. Safari can show the clip itself that way; anything else uses the .webp copy.
+// Visitors who ask their device for reduced motion or data saving keep the still image.
 const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator.connection && navigator.connection.saveData);
 document.querySelectorAll('video[data-bg]').forEach((v) => {
   if (v.controls) { if (calm) { v.removeAttribute('autoplay'); v.pause(); } return; }
-  const swap = (moving) => {
-    if (!v.isConnected) return;
+  const file = v.querySelector('source').getAttribute('src');
+  const swap = (tries) => {
     const img = new Image();
     img.className = v.className;
     img.alt = '';
     img.src = v.poster;
     v.replaceWith(img);
-    if (!moving) return;
-    const loop = new Image();
-    loop.onload = () => { img.src = loop.src; };
-    loop.src = v.querySelector('source').getAttribute('src').replace('.mp4', '.webp');
+    const next = () => {
+      if (!tries.length) return;
+      const test = new Image();
+      test.onload = () => { img.src = test.src; };
+      test.onerror = next;
+      test.src = tries.shift();
+    };
+    next();
   };
-  if (calm) return swap(false);
+  if (calm) return swap([]);
   v.muted = true;
-  const start = () => {
+  // The leaner copy looks the same; used where the browser supports it (Safari, most phones)
+  const lean = v.dataset.smooth && v.canPlayType('video/mp4; codecs="hvc1"') ? v.dataset.smooth : file;
+  let ready = false;
+  let visible = false;
+  const play = () => {
+    if (!ready || !visible || document.hidden || !v.isConnected || !v.paused) return;
     const p = v.play();
-    if (p) p.catch((err) => { if (err.name === 'NotAllowedError') swap(true); });
+    if (p) p.catch((err) => { if (err.name === 'NotAllowedError') swap([v.src, lean, file.replace('.mp4', '.webp')]); });
   };
-  start();
-  // Coming back to the page: carry on if the browser paused it
-  const resume = () => { if (!document.hidden && v.isConnected && v.paused) start(); };
-  window.addEventListener('pageshow', resume);
-  document.addEventListener('visibilitychange', resume);
+  const load = async () => {
+    try {
+      const res = await fetch(lean);
+      if (!res.ok) throw new Error(String(res.status));
+      v.src = URL.createObjectURL(await res.blob());
+    } catch { v.src = file; }
+    ready = true;
+    play();
+  };
+  const near = new IntersectionObserver((e) => { if (e.some((x) => x.isIntersecting)) { near.disconnect(); load(); } }, { rootMargin: '600px' });
+  const seen = new IntersectionObserver((e) => { visible = e[e.length - 1].isIntersecting; if (visible) play(); else v.pause(); });
+  near.observe(v);
+  seen.observe(v);
+  window.addEventListener('pageshow', play);
+  document.addEventListener('visibilitychange', play);
 });
 
 // Pop-up forms: a link with data-dialog="id" opens the <dialog> with that id
