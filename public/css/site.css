@@ -453,3 +453,9 @@ video[data-bg]:not([controls])::-webkit-media-controls, video[data-bg]:not([cont
   .shade--walk::after { background: linear-gradient(90deg, rgba(0, 0, 0, .82) 0%, rgba(0, 0, 0, .7) 38%, rgba(0, 0, 0, .1) 68%, rgba(0, 0, 0, .03) 100%); }
 }
 @media (max-width: 800px) { .shade--walk .media { object-position: 50% 30% !important; } .shade--walk::after { background: rgba(0, 0, 0, .55); } }
+
+/* Dark contour section with a numbered list (Services: capital raising experience) */
+.dark-plan .plan, .dark-plan .plan li { border-color: rgba(255, 255, 255, .2); }
+.dark-plan .plan li::before { color: var(--gold); }
+.vision__card .mark { width: 62px; height: 62px; margin-bottom: 6px; }
+.vision__card .mark img { width: 26px; }
